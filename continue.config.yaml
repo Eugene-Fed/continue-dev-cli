@@ -1,0 +1,63 @@
+name: Docker Continue
+version: 1.0.1
+schema: v1
+models:
+  - name: DeepSeek Coder
+    provider: deepseek
+    model: deepseek-coder
+    apiKey: ${{ secrets.DEEPSEEK_API_KEY }}
+  - name: DeepSeek Reasoner
+    provider: deepseek
+    model: deepseek-reasoner
+    apiKey: ${{ secrets.DEEPSEEK_API_KEY }}
+  - name: DeepSeek Chat
+    provider: deepseek
+    model: deepseek-chat
+    apiKey: ${{ secrets.DEEPSEEK_API_KEY }}
+  # - name: Bothub DS Reasoner
+  #   provider: deepseek
+  #   # model: deepseek-chat-v3-0324
+  #   model: deepseek-reasoner
+  #   apiBase: ${{ secrets.BUTHUB_API_BASE }}  # Что-то не то с урлом. Нужно найти правильный, или заменить название модели
+  #   apiKey: ${{ secrets.BOTHUB_API_KEY }}
+  # - name: Gemini
+  #   provider: gemini
+  #   model: gemini-2.5-flash
+  #   apiKey: ${{ secrets.GEMINI_API_KEY }}
+# mcpServers:
+#   - name: Google Sheets Prototype MCP
+#     command: uvx
+#     args:
+#       - mcp-google-sheets@latest
+#     env:
+#       # SERVICE_ACCOUNT_PATH: ${{ secrets.SERVICE_ACCOUNT_PATH }}
+#       DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+#   - name: Browser MCP
+#     command: npx
+#     args: 
+#       - "@browsermcp/mcp@latest"
+#   - name: Google Workspace Developer MCP
+#     # type: sse
+#     type: streamable-http
+#     url: "https://workspace-developer.goog/mcp"
+#   - name: MCPlaywright
+#     command: uv
+#     args:
+#       - run
+#       - python
+#       - "-m"
+#       - mcplaywright.server
+#     env:
+#       BROWSER_TYPE: chromium
+#       VIDEO_RECORDING_MODE: smart
+  # - name: MCPlaywright
+  #   command: uv
+  #   args:
+  #     - run
+  #     - python
+  #     - '-m'
+  #     - mcplaywright.server
+  #     - '--headless'
+  #   env:
+  #     BROWSER_TYPE: chromium
+  #     # VIDEO_RECORDING_MODE: smart

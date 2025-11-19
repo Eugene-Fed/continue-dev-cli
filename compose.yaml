@@ -1,0 +1,53 @@
+services:
+  app:
+    image: ubuntu:24.04
+    working_dir: /opt/app
+    volumes:
+      - dot_continue:~/.continue/:rw
+      - continue_config:~/.continue/config.yaml:ro
+      - continue_dot_env:~/.continue/.env:ro
+      - context:./opt/app/:rw
+    environment:
+      PYTHONUNBUFFERED: 1
+      PYTHONDONTWRITEBYTECODE: 1
+    build: .
+
+volumes:
+  dot_continue:
+    driver: local
+    driver_opts:
+      type: none
+      device: ~/work/dvmn/github/continue-dev-cli/.continue
+      o: bind
+  continue_config:
+    driver: local
+    driver_opts:
+      type: none
+      device: ~/work/dvmn/github/continue-dev-cli/continue.config.yaml
+      o: bind
+  continue_dot_env:
+    driver: local
+    driver_opts:
+      type: none
+      device: ~/work/dvmn/github/continue-dev-cli/.env
+      o: bind
+  context:
+    driver: local
+    driver_opts:
+      type: none
+      device: ~/work/dvmn/github/continue-dev-cli/context
+      o: bind
+
+
+# include:
+#   - infra.yaml
+# services:
+#   web:
+#     build: .
+#     ports:
+#       - "8000:5000"
+#     develop:
+#       watch:
+#         - action: sync
+#           path: .
+#           target: /code
