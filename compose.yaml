@@ -17,25 +17,25 @@ volumes:
     driver: local
     driver_opts:
       type: none
-      device: ~/work/dvmn/github/continue-dev-cli/.continue
+      device: ${WORKDIR}/.continue
       o: bind
   continue_config:
     driver: local
     driver_opts:
       type: none
-      device: ~/work/dvmn/github/continue-dev-cli/continue.config.yaml
+      device: ${WORKDIR}/continue.config.yaml
       o: bind
   continue_dot_env:
     driver: local
     driver_opts:
       type: none
-      device: ~/work/dvmn/github/continue-dev-cli/.env
+      device: ${WORKDIR}/continue.env
       o: bind
   context:
     driver: local
     driver_opts:
       type: none
-      device: ~/work/dvmn/github/continue-dev-cli/context
+      device: ${WORKDIR}/context
       o: bind
 
 
